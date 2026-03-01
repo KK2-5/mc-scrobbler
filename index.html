@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>MC Scrobbler</title>
+  <style>
+    .box {
+      background: #2a2a2a;
+      border: 1px solid #444;
+      border-radius: 6px;
+      padding: 12px 20px;
+      font-family: monospace;
+      font-size: 1.1rem;
+      user-select: all;
+      cursor: pointer;
+    }
+
+    main {
+      font-family: sans-serif;
+      background: #2b2b2b;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    body {
+
+      margin: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h2>You're almost there! Please paste the following command:</h2>
+
+    <div class="box" id="chat" onclick="copy()"></div>
+    <p id="copy" style="font-size:0.8rem; color: #aaa;">(click to copy)</p>
+  </main>
+
+  <script>
+    const token = new URLSearchParams(window.location.search).get("token");
+
+    if (!token) {
+      document.querySelector("h2").textContent = "Token not found. Please try again~";
+      document.querySelector("h2").style.color = "red";
+      document.getElementById("chat").style.display = "none";
+    } else {
+      document.getElementById("chat").textContent = `/lastfm auth ${token}`;
+    }
+
+    function copy() {
+      const text = document.getElementById("chat").textContent;
+
+      navigator.clipboard.writeText(text).then(() => {
+        document.getElementById("copy").textContent = "(copied! go paste it!!)";
+        setTimeout(() => {
+          document.getElementById("copy").textContent = "(click to copy)";
+        }, 5000);
+      });
+    }
+  </script>
+</body>
+
+</html>
